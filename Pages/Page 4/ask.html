@@ -3,47 +3,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Date me</title>
+    <title>Date me? 💌</title>
     <link rel="icon" href="../Assets/logo.png" type="image/x-icon">
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="ask.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html, body {
+            width:100%; height:100%; overflow:hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: #0b0015;
+            display: flex; flex-direction:column;
+            align-items: center; justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            transition: background 0.6s ease;
+        }
+
+        body.yes-hover {
+            background: radial-gradient(ellipse at center, #2d0030 0%, #0b0015 70%);
+        }
+        body.no-hover {
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0b0015 70%);
+        }
+
+        /* ── Rising orbs ── */
+        #orb-canvas {
+            position: fixed; inset:0;
+            pointer-events: none; z-index:0;
+        }
+
+        /* ── Card ── */
+        .card {
+            position: relative; z-index: 10;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,107,157,0.3);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 36px;
+            padding: 3rem 3.5rem;
+            text-align: center;
+            max-width: 500px; width: 90vw;
+            box-shadow:
+                0 0 80px rgba(199,125,255,0.2),
+                0 0 160px rgba(255,107,157,0.08),
+                inset 0 1px 0 rgba(255,255,255,0.12);
+            animation: cardIn 0.9s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity:0; transform: translateY(40px) scale(0.88); }
+            to   { opacity:1; transform: translateY(0) scale(1); }
+        }
+
+        /* ── GIF ── */
+        .gif-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.6rem;
+        }
+        .gif-glow {
+            position: absolute; inset:-12px; border-radius:50%;
+            background: radial-gradient(circle, rgba(255,107,157,0.4) 0%, transparent 70%);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,100% { opacity: 0.5; transform: scale(1); }
+            50%      { opacity: 1;   transform: scale(1.15); }
+        }
+
+        #main-gif {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255,107,157,0.4);
+            display: block;
+            position: relative; z-index: 1;
+            transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        #main-gif.bounce {
+            animation: bounce 0.6s ease;
+        }
+        @keyframes bounce {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.18); }
+            60%  { transform: scale(0.92); }
+            80%  { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* ── Headline ── */
+        .headline {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.4rem, 4.5vw, 2rem);
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 0.4rem;
+        }
+        .headline .hot-word {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff4d7a, #ff6b9d, #ffb3c8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.3em;
+            animation: wordPop 1.2s cubic-bezier(0.34,1.56,0.64,1) both 0.4s;
+        }
+        @keyframes wordPop {
+            from { transform: scale(0.5) rotate(-10deg); opacity:0; }
+            to   { transform: scale(1) rotate(0deg);    opacity:1; }
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.85rem;
+            margin-bottom: 2.2rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Buttons ── */
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            padding: 0.9rem 2.6rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem; font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff4d7a, #ff9ac1);
+            border: none; border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(255,77,122,0.45);
+            transition: all 0.25s ease;
+            position: relative; overflow: hidden;
+            min-width: 140px;
+            animation: cardIn 1s cubic-bezier(0.34,1.56,0.64,1) both 0.5s;
+        }
+        .btn-yes::before {
+            content:'';
+            position:absolute; top:0; left:-100%;
+            width:100%; height:100%;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+            transition: left 0.4s;
+        }
+        .btn-yes:hover::before { left:100%; }
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 16px 44px rgba(255,77,122,0.65);
+        }
+        .btn-yes:active { transform: scale(0.95); }
+
+        .btn-yes .default-label, .btn-no .default-label { transition: opacity 0.2s; }
+        .btn-yes .hover-label, .btn-no .hover-label {
+            position: absolute; inset:0;
+            display:flex; align-items:center; justify-content:center;
+            opacity: 0; transition: opacity 0.2s;
+        }
+        .btn-yes:hover .default-label { opacity:0; }
+        .btn-yes:hover .hover-label   { opacity:1; }
+
+        .btn-no {
+            padding: 0.9rem 2.4rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem; font-weight: 700;
+            color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            min-width: 140px;
+            animation: cardIn 1s cubic-bezier(0.34,1.56,0.64,1) both 0.7s;
+        }
+        .btn-no:hover .default-label { opacity:0; }
+        .btn-no:hover .hover-label   { opacity:1; }
+        .btn-no:hover {
+            color: #fff;
+            background: rgba(100,80,150,0.2);
+            border-color: rgba(199,125,255,0.4);
+            transform: translateY(-3px) scale(1.04);
+        }
+        .btn-no:active { transform: scale(0.95); }
+
+        /* ── Ripple on click ── */
+        .ripple {
+            position: absolute; border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity:0; }
+        }
+
+        .watermark {
+            position: fixed; bottom:1rem; left:50%; transform:translateX(-50%);
+            color: rgba(255,255,255,0.2); font-size: 0.75rem; z-index:5; white-space:nowrap;
+        }
+        .watermark a { color:rgba(255,107,157,0.5); text-decoration:none; }
+
+        @media (max-width: 480px) {
+            .card { padding: 2rem 1.5rem; border-radius: 24px; }
+            #main-gif { width: 120px; height: 120px; }
+        }
+    </style>
 </head>
 <body>
-    <div class="wrapper">
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-		<span></span>
-    </div>
+    <canvas id="orb-canvas"></canvas>
 
-    <h1>Would you like to &nbsp<span class="red"><b> DATE </b></span>&nbsp me?</h1>
-    <div class="content">    
-	    <img id="image" src="../Assets/handsome.gif">
-        <div class="buttons">
-        <button type="button" class="btn btn-danger btn-lg" id="yes" onclick = "yesFunction()" onmouseover="ChangeImage('love'); bg1();" onmouseout="ResetImage(); resetBG();">
-            <span>Yes 🤭</span>
-        </button>
-        <button type="button" class="btn btn-dark " id="no" onclick = "noFunction()" onmouseover="ChangeImage('depressed'); bg2()" onmouseout="ResetImage(); resetBG();">
-            <span>No &#128532;</span>
-        </button>
+    <div class="card">
+        <div class="gif-wrap">
+            <div class="gif-glow"></div>
+            <img id="main-gif" src="../Assets/handsome.gif" alt="gif">
+        </div>
+
+        <h1 class="headline">
+            Would you like to<br>
+            <span class="hot-word">DATE</span> me? 💌
+        </h1>
+        <p class="subtitle">Be honest… my heart is on the line here 🥺</p>
+
+        <div class="btn-row">
+            <button class="btn-yes" id="btn-yes"
+                onmouseover="hoverYes()"
+                onmouseout="resetGif()"
+                onclick="yesClicked(event)">
+                <span class="default-label">Yes 🤭</span>
+                <span class="hover-label">I know 💖</span>
+            </button>
+            <button class="btn-no" id="btn-no"
+                onmouseover="hoverNo()"
+                onmouseout="resetGif()"
+                onclick="noClicked(event)">
+                <span class="default-label">No 😔</span>
+                <span class="hover-label">Please 🥺</span>
+            </button>
         </div>
     </div>
 
-    <div class="watermark">
-        Made by <a href="https://github.com/RS-labhub">RS </a>❣️
-    </div>
+    <div class="watermark">yes, this is his idea of asking you out 🙃</div>
 
-    <script src="ask.js"></script>
+    <script>
+        /* ──── Orb canvas ──── */
+        const canvas = document.getElementById('orb-canvas');
+        const ctx    = canvas.getContext('2d');
+        let orbs     = [];
+
+        function resize() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        class Orb {
+            constructor() { this.reset(); }
+            reset() {
+                this.x     = Math.random() * canvas.width;
+                this.y     = canvas.height + 60;
+                this.r     = Math.random() * 20 + 8;
+                this.vx    = (Math.random() - 0.5) * 0.6;
+                this.vy    = -(Math.random() * 1.2 + 0.5);
+                this.alpha = Math.random() * 0.4 + 0.15;
+                this.hue   = Math.random() > 0.5 ? 320 : 270; // pink or purple
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.y < -80) this.reset();
+            }
+            draw() {
+                const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r);
+                g.addColorStop(0, `hsla(${this.hue},100%,80%,${this.alpha})`);
+                g.addColorStop(1, `hsla(${this.hue},100%,60%,0)`);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+                ctx.fillStyle = g;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) {
+            const o = new Orb();
+            o.y = Math.random() * canvas.height; // start scattered
+            orbs.push(o);
+        }
+
+        function loopOrbs() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            orbs.forEach(o => { o.update(); o.draw(); });
+            requestAnimationFrame(loopOrbs);
+        }
+        loopOrbs();
+
+        /* ──── GIF / BG swap ──── */
+        const gif = document.getElementById('main-gif');
+
+        function hoverYes() {
+            gif.src = '../Assets/love.gif';
+            document.body.classList.add('yes-hover');
+        }
+        function hoverNo() {
+            gif.src = '../Assets/depressed.gif';
+            document.body.classList.add('no-hover');
+        }
+        function resetGif() {
+            gif.src = '../Assets/handsome.gif';
+            document.body.classList.remove('yes-hover','no-hover');
+        }
+
+        /* ──── Ripple ──── */
+        function createRipple(e, btn) {
+            const r = document.createElement('span');
+            r.classList.add('ripple');
+            const rect = btn.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+            btn.appendChild(r);
+            setTimeout(() => r.remove(), 700);
+        }
+
+        function yesClicked(e) {
+            createRipple(e, e.currentTarget);
+            gif.classList.add('bounce');
+            setTimeout(() => window.location.href = '../Page 5/yes.html', 400);
+        }
+        function noClicked(e) {
+            createRipple(e, e.currentTarget);
+            setTimeout(() => window.location.href = '../Page 6/no1.html', 300);
+        }
+    </script>
 </body>
 </html>

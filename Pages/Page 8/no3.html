@@ -1,61 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Click No</title>
+    <title>Go on then... 😒</title>
     <link rel="icon" href="../Assets/logo.png" type="image/x-icon">
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="no3.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
+        html, body {
+            width:100%; height:100%; overflow:hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a000f, #150025, #0a000f);
+            background-size: 300% 300%;
+            animation: bgShift 8s ease infinite;
+            display: flex; flex-direction:column;
+            align-items: center; justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            transition: background 0.5s ease;
+        }
+        body.angry-bg {
+            background: linear-gradient(135deg, #150005, #2a000a, #150005);
+        }
+
+        @keyframes bgShift {
+            0%,100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        /* ── Rising particles ── */
+        #part-canvas {
+            position: fixed; inset:0;
+            pointer-events: none; z-index:0;
+        }
+
+        /* ── Card ── */
+        .card {
+            position: relative; z-index: 10;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(199,125,255,0.25);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 32px;
+            padding: 2.8rem 3.2rem;
+            text-align: center;
+            max-width: 520px; width: 90vw;
+            box-shadow:
+                0 0 60px rgba(199,125,255,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity:0; transform: scale(0.88); }
+            to   { opacity:1; transform: scale(1); }
+        }
+
+        /* ── GIF ── */
+        .gif-wrap {
+            position:relative; display:inline-block; margin-bottom:1.4rem;
+        }
+        .gif-wrap::before {
+            content:''; position:absolute; inset:-6px; border-radius:50%;
+            background: conic-gradient(from 0deg, #ff4d7a, #c77dff, #7b2fff, #ff4d7a);
+            animation: spin 3s linear infinite;
+            z-index:-1; filter:blur(4px);
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #main-gif {
+            width: 140px; height: 140px;
+            border-radius: 50%; object-fit: cover;
+            border: 3px solid rgba(255,107,157,0.35);
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        /* ── Headline ── */
+        .headline {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.4rem;
+            line-height: 1.4;
+        }
+        .headline .hot {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #ff4d7a, #c77dff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.3em;
+        }
+
+        .sub {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.82rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ── Button row ── */
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            min-height: 60px;
+            align-items: center;
+        }
+
+        /* YES - the runaway button */
+        #btn-yes {
+            position: fixed;
+            padding: 0.8rem 2rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem; font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff4d7a, #c77dff);
+            border: none; border-radius: 50px;
+            cursor: not-allowed;
+            box-shadow: 0 6px 20px rgba(255,77,122,0.35);
+            transition: box-shadow 0.2s;
+            z-index: 20;
+        }
+        #btn-yes.init {
+            position: relative;
+        }
+
+        /* NO - the safe button */
+        #btn-no {
+            padding: 0.85rem 2.4rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem; font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff4d7a, #ff6b9d);
+            border: none; border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(255,77,122,0.4);
+            transition: all 0.25s;
+            position: relative; overflow: hidden;
+        }
+        #btn-no::before {
+            content:'';
+            position:absolute; top:0; left:-100%;
+            width:100%; height:100%;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
+            transition: left 0.4s;
+        }
+        #btn-no:hover::before { left:100%; }
+        #btn-no:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 14px 38px rgba(255,77,122,0.6);
+        }
+        #btn-no:active { transform: scale(0.96); }
+
+        /* hover text trick */
+        .yes-default, .no-default { transition: opacity 0.18s; }
+        .yes-hover, .no-hover {
+            position: absolute; inset:0;
+            display:flex; align-items:center; justify-content:center;
+            opacity:0; transition: opacity 0.18s;
+        }
+        #btn-no:hover .no-default { opacity:0; }
+        #btn-no:hover .no-hover   { opacity:1; }
+
+        /* ── Toast ── */
+        #toast {
+            position: fixed; top: 2rem; left: 50%; transform: translateX(-50%);
+            background: rgba(255,77,122,0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,77,122,0.3);
+            color: rgba(255,200,200,0.9);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem; font-weight: 600;
+            z-index: 50;
+            opacity: 0; transition: opacity 0.4s;
+            white-space: nowrap;
+        }
+        #toast.show { opacity:1; }
+
+        .watermark {
+            position: fixed; bottom:1rem; left:50%; transform:translateX(-50%);
+            color: rgba(255,255,255,0.2); font-size: 0.75rem; z-index:5; white-space:nowrap;
+        }
+        .watermark a { color:rgba(255,107,157,0.5); text-decoration:none; }
+
+        @media (max-width: 480px) {
+            .card { padding: 2rem 1.5rem; border-radius: 24px; }
+            #main-gif { width:120px; height:120px; }
+        }
+    </style>
 </head>
-
 <body>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-    
-    <h1>Click on &nbsp;<span class="red"><b>YES,</b></span>&nbsp; if you really don't &nbsp;<span class="red"><b>LOVE</b></span>&nbsp; me.</h1>
-    <div class="content">    
-	    <img id="image" src="../Assets/angry.gif">
-        <div class="buttons">
-            <button type="button" class="btn btn-danger btn-lg" id="yes" onmouseover="moveButton(); " onclick="moveButton();">
-                <span>Yes 🤭</span>
-            </button>
-            <button type="button" class="btn btn-danger " id="no" onclick = "noFunction()" onmouseover="ChangeImage('depressed'); bg()" onmouseout="ResetImage(); resetBG();">
-                <span>No &#128532;</span>
+    <canvas id="part-canvas"></canvas>
+
+    <div id="toast" id="toast">Haha! Can't click me! 😏</div>
+
+    <div class="card">
+        <div class="gif-wrap">
+            <img id="main-gif" src="../Assets/angry.gif" alt="gif">
+        </div>
+
+        <h2 class="headline">
+            Click <span class="hot">YES</span> if you really<br>
+            don't <span class="hot">LOVE</span> me.
+        </h2>
+        <p class="sub">If you dare… 😤 (Spoiler: you can't)</p>
+
+        <div class="btn-row">
+            <button id="btn-yes" class="init">Yes 🤭</button>
+            <button id="btn-no"
+                onmouseover="hoverNo()"
+                onmouseout="resetGif()"
+                onclick="noClicked()">
+                <span class="no-default">No 😔</span>
+                <span class="no-hover">Uff, You Girls 😑</span>
             </button>
         </div>
     </div>
 
-    <div class="watermark">
-        Made by <a href="https://github.com/RS-labhub">RS </a>❣️
-    </div>
-    <script src="no3.js"></script>
-</body>
+    <div class="watermark">the button runs, but his feelings don't 🏃‍♂️💨</div>
 
+    <script>
+        /* ──── Rising particles ──── */
+        const canvas = document.getElementById('part-canvas');
+        const ctx    = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize(); window.addEventListener('resize', resize);
+
+        const PURPLES = ['rgba(199,125,255,', 'rgba(123,47,255,', 'rgba(255,77,122,'];
+        const parts   = [];
+
+        for (let i = 0; i < 50; i++) {
+            parts.push({
+                x:   Math.random() * window.innerWidth,
+                y:   Math.random() * window.innerHeight,
+                r:   Math.random() * 16 + 4,
+                vx:  (Math.random() - 0.5) * 0.5,
+                vy:  -(Math.random() * 0.8 + 0.3),
+                col: PURPLES[Math.floor(Math.random()*PURPLES.length)],
+                a:   Math.random() * 0.3 + 0.05
+            });
+        }
+
+        function loopP() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            parts.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -60) { p.y = canvas.height + 20; p.x = Math.random()*canvas.width; }
+                const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+                g.addColorStop(0, p.col + p.a + ')');
+                g.addColorStop(1, p.col + '0)');
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                ctx.fillStyle = g;
+                ctx.fill();
+            });
+            requestAnimationFrame(loopP);
+        }
+        loopP();
+
+        /* ──── Runaway YES button ──── */
+        const yesBtn = document.getElementById('btn-yes');
+        const toast  = document.getElementById('toast');
+        let toastTimer;
+
+        // After a moment, make it go free
+        setTimeout(() => {
+            yesBtn.classList.remove('init');
+            // center-ish starting position
+            yesBtn.style.left = (window.innerWidth/2 - 70) + 'px';
+            yesBtn.style.top  = (window.innerHeight - 160) + 'px';
+        }, 600);
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        const TAUNTS = [
+            'Haha! Can\'t catch me! 😏',
+            'Nice try! 🤣',
+            'Nope nope nope 🏃',
+            'Too slow! 💨',
+            'You\'ll never catch me! 😂',
+            'Oops, missed! 🙈',
+        ];
+        let tIdx = 0;
+
+        yesBtn.addEventListener('mouseover', () => {
+            const margin  = 80;
+            const maxX    = window.innerWidth  - yesBtn.offsetWidth  - margin;
+            const maxY    = window.innerHeight - yesBtn.offsetHeight - margin;
+            const newX    = Math.random() * maxX + margin/2;
+            const newY    = Math.random() * maxY + margin/2;
+            yesBtn.style.left = newX + 'px';
+            yesBtn.style.top  = newY + 'px';
+
+            showToast(TAUNTS[tIdx % TAUNTS.length]);
+            tIdx++;
+
+            document.getElementById('main-gif').src = '../Assets/attitude.gif';
+        });
+
+        yesBtn.addEventListener('mouseleave', () => {
+            document.getElementById('main-gif').src = '../Assets/angry.gif';
+        });
+
+        // Make it also move on touch for mobile
+        yesBtn.addEventListener('touchstart', e => {
+            e.preventDefault();
+            const margin = 80;
+            const maxX   = window.innerWidth  - yesBtn.offsetWidth  - margin;
+            const maxY   = window.innerHeight - yesBtn.offsetHeight - margin;
+            yesBtn.style.left = (Math.random()*maxX + margin/2) + 'px';
+            yesBtn.style.top  = (Math.random()*maxY + margin/2) + 'px';
+            showToast(TAUNTS[tIdx % TAUNTS.length]);
+            tIdx++;
+        });
+
+        /* ──── GIF swaps ──── */
+        function hoverNo() {
+            document.getElementById('main-gif').src = '../Assets/depressed.gif';
+            document.body.classList.add('angry-bg');
+        }
+        function resetGif() {
+            document.getElementById('main-gif').src = '../Assets/angry.gif';
+            document.body.classList.remove('angry-bg');
+        }
+
+        function noClicked() {
+            window.location.href = '../Page 5/yes.html';
+        }
+    </script>
+</body>
 </html>

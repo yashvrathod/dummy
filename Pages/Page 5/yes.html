@@ -3,23 +3,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I love you</title>
+    <title>I love you too! 💖</title>
     <link rel="icon" href="../Assets/logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="yes.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html, body {
+            width:100%; height:100%; overflow:hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 50% 60%, #7b0033 0%, #3a0020 40%, #0d0010 100%);
+            display: flex; flex-direction:column;
+            align-items: center; justify-content: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ── Confetti canvas ── */
+        #confetti-canvas {
+            position: fixed; inset:0;
+            pointer-events: none; z-index:0;
+        }
+
+        /* ── Animated heart bg ── */
+        .heart-bg {
+            position: fixed; inset:0;
+            pointer-events: none; z-index:1;
+            overflow: hidden;
+        }
+        .fly-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: flyUp linear infinite;
+            filter: drop-shadow(0 0 8px rgba(255,107,157,0.7));
+        }
+        @keyframes flyUp {
+            from { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity:1; }
+            to   { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity:0; }
+        }
+
+        /* ── Card ── */
+        .card {
+            position: relative; z-index: 10;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,107,157,0.35);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 36px;
+            padding: 3rem 3.5rem;
+            text-align: center;
+            max-width: 520px; width: 90vw;
+            box-shadow:
+                0 0 100px rgba(255,107,157,0.25),
+                0 0 200px rgba(255,77,122,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+            animation: cardIn 1s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity:0; transform: scale(0.6) rotate(-5deg); }
+            to   { opacity:1; transform: scale(1)   rotate(0deg); }
+        }
+
+        /* ── GIF ── */
+        .gif-wrap {
+            position:relative; display:inline-block; margin-bottom:1.4rem;
+        }
+        .gif-glow {
+            position:absolute; inset:-16px; border-radius:50%;
+            background: radial-gradient(circle, rgba(255,77,122,0.5) 0%, transparent 70%);
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,100% { opacity:0.6; transform:scale(1); }
+            50%      { opacity:1;   transform:scale(1.2); }
+        }
+
+        #hug-gif {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,107,157,0.5);
+            display: block;
+            position: relative; z-index:1;
+            animation: gifBounce 2s ease-in-out infinite;
+        }
+        @keyframes gifBounce {
+            0%,100% { transform: translateY(0) scale(1); }
+            50%      { transform: translateY(-8px) scale(1.03); }
+        }
+
+        /* ── Text ── */
+        .love-text {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 7vw, 3.2rem);
+            background: linear-gradient(135deg, #ff6b9d, #ffb3c8, #ff4d7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 2.5s linear infinite;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            filter: drop-shadow(0 0 20px rgba(255,107,157,0.4));
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .sub-text {
+            color: rgba(255,255,255,0.55);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── Giant beating heart ── */
+        .big-heart {
+            display: inline-block;
+            font-size: 3.5rem;
+            animation: heartBeat 0.8s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+        @keyframes heartBeat {
+            0%   { transform: scale(1); }
+            15%  { transform: scale(1.25); }
+            30%  { transform: scale(1); }
+            45%  { transform: scale(1.18); }
+            60%  { transform: scale(1); }
+        }
+
+        /* ── Emoji row ── */
+        .emoji-row {
+            font-size: 1.8rem;
+            letter-spacing: 0.3rem;
+            animation: emojiWiggle 3s ease-in-out infinite;
+        }
+        @keyframes emojiWiggle {
+            0%,100% { transform: rotate(-3deg); }
+            50%      { transform: rotate(3deg); }
+        }
+
+        .watermark {
+            position: fixed; bottom:1rem; left:50%; transform:translateX(-50%);
+            color: rgba(255,255,255,0.2); font-size: 0.75rem; z-index:5; white-space:nowrap;
+        }
+        .watermark a { color:rgba(255,107,157,0.5); text-decoration:none; }
+
+        @media (max-width: 480px) {
+            .card { padding: 2rem 1.5rem; border-radius: 24px; }
+            #hug-gif { width: 130px; height: 130px; }
+            .love-text { font-size: 2rem; }
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <img src="../Assets/hug.gif">
-        <h1>I love youuuuu <br>tooooooo!</h1>
-            <div class="heart"></div>   
+    <canvas id="confetti-canvas"></canvas>
+    <div class="heart-bg" id="heart-bg"></div>
+
+    <div class="card">
+        <div class="gif-wrap">
+            <div class="gif-glow"></div>
+            <img id="hug-gif" src="../Assets/hug.gif" alt="hug">
+        </div>
+
+        <div class="big-heart">💖</div>
+
+        <h1 class="love-text">I love youuuu<br>tooooooo!</h1>
+        <p class="sub-text">This is the best day ever 🥹✨</p>
+
+        <div class="emoji-row">🌹💕🌸💝🌹</div>
     </div>
-    <div class="watermark">
-        Link to <a href="https://github.com/TypeCoder121/HeartAnimation">animation</a>. Made by <a href="https://github.com/RS-labhub">RS </a>💛
-    </div>
-    <script src="yes_anime.js" ></script>
-    <script src="yes.js"></script>
+
+    <div class="watermark">he literally screamed when u said yes 🎊🕺</div>
+
+    <script src="yes_anime.js"></script>
+    <script>
+        /* ──── Confetti ──── */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx    = canvas.getContext('2d');
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const COLORS = ['#ff6b9d','#ff4d7a','#ffb3c8','#c77dff','#7b2fff','#ffdd57'];
+        const pieces = [];
+
+        for (let i = 0; i < 120; i++) {
+            pieces.push({
+                x:  Math.random() * canvas.width,
+                y:  Math.random() * canvas.height - canvas.height,
+                r:  Math.random() * 6 + 3,
+                d:  Math.random() * 4 + 1,
+                color: COLORS[Math.floor(Math.random()*COLORS.length)],
+                tilt: Math.random() * 10 - 10,
+                tiltSpeed: Math.random() * 0.1 + 0.05,
+                life: 0
+            });
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.y += p.d;
+                p.tilt += p.tiltSpeed;
+                p.life += 0.005;
+                if (p.y > canvas.height + 10) {
+                    p.y  = -10;
+                    p.x  = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x + p.r, p.y + p.r);
+                ctx.rotate(p.tilt);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = Math.max(0, 1 - p.life * 0.3);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r / 2, 0, 0, Math.PI*2);
+                ctx.fill();
+                ctx.restore();
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+
+        /* ──── Flying hearts ──── */
+        const heartBg = document.getElementById('heart-bg');
+        const HEARTS  = ['💖','💕','💗','💝','🌸','✨','🌹'];
+
+        function spawnHeart() {
+            const h = document.createElement('div');
+            h.classList.add('fly-heart');
+            h.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+            h.style.left  = Math.random() * 100 + 'vw';
+            const dur = (Math.random() * 4 + 4).toFixed(1);
+            h.style.animationDuration  = dur + 's';
+            h.style.animationDelay     = (Math.random() * 2).toFixed(1) + 's';
+            h.style.fontSize           = (Math.random() * 24 + 16) + 'px';
+            heartBg.appendChild(h);
+            setTimeout(() => h.remove(), (parseFloat(dur) + 2.5) * 1000);
+        }
+
+        setInterval(spawnHeart, 300);
+    </script>
 </body>
 </html>

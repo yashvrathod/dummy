@@ -3,42 +3,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hawwwww</title>
+    <title>Omigod... 💕</title>
     <link rel="icon" href="../Assets/logo.png" type="image/x-icon">
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="secondPage.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html, body {
+            width:100%; height:100%; overflow:hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d001a, #1a0033, #2d0050, #0d001a);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        @keyframes bgShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ── Heart rain ── */
+        .heart-rain {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            overflow: hidden;
+        }
+        .heart-rain span {
+            position: absolute;
+            top: -60px;
+            font-size: 1.8rem;
+            animation: fallDown linear infinite;
+            user-select: none;
+            filter: drop-shadow(0 0 6px rgba(255,107,157,0.6));
+        }
+
+        @keyframes fallDown {
+            to { transform: translateY(110vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* ── Card ── */
+        .card {
+            position: relative; z-index: 10;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,107,157,0.25);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 32px;
+            padding: 2.8rem 3rem;
+            text-align: center;
+            max-width: 560px;
+            width: 92vw;
+            box-shadow:
+                0 0 60px rgba(199,125,255,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.12);
+            animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity:0; transform: translateY(40px) scale(0.9); }
+            to   { opacity:1; transform: translateY(0) scale(1); }
+        }
+
+        .warn-text {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.05em;
+            animation: pulse 2s ease infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 0.4; }
+            50%      { opacity: 0.85; }
+        }
+
+        .headline {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.2rem,4vw,1.7rem);
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 1.4rem;
+        }
+
+        /* DON'T PRESS button */
+        .dont-press {
+            padding: 0.7rem 2rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff4d7a, #c77dff);
+            border: none; border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(255,77,122,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 2.2rem;
+            position: relative; overflow: hidden;
+        }
+        .dont-press::before {
+            content:'';
+            position:absolute; top:0; left:-100%;
+            width:100%; height:100%;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+            transition: left 0.5s;
+        }
+        .dont-press:hover::before { left:100%; }
+        .dont-press:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(255,77,122,0.55);
+        }
+
+        /* Compliment rows */
+        .compliments {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .comp-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        .comp-row:nth-child(1) { animation-delay: 0.3s; text-align: left; }
+        .comp-row:nth-child(2) { animation-delay: 0.7s; justify-content: center; text-align: center; transform: translateX(30px); }
+        .comp-row:nth-child(3) { animation-delay: 1.1s; justify-content: flex-end; text-align: right; }
+
+        @keyframes slideIn {
+            to { opacity:1; transform:translateX(0); }
+        }
+
+        .comp-label {
+            color: rgba(255,255,255,0.6);
+            font-size: clamp(1rem,3vw,1.3rem);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .comp-word {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.5rem,5vw,2.4rem);
+            background: linear-gradient(135deg, #ff6b9d, #c77dff, #7b2fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 12px rgba(199,125,255,0.5));
+            animation: shimmer 3s ease infinite;
+            background-size: 200% auto;
+        }
+
+        @keyframes shimmer {
+            0%   { background-position: 0% center; }
+            50%  { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        /* Next button */
+        .next-btn {
+            padding: 0.85rem 2.6rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b9d, #7b2fff);
+            border: none; border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(123,47,255,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative; overflow: hidden;
+        }
+        .next-btn::before {
+            content:'';
+            position:absolute; top:0; left:-100%;
+            width:100%; height:100%;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+            transition: left 0.4s;
+        }
+        .next-btn:hover::before { left:100%; }
+        .next-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 40px rgba(123,47,255,0.55);
+        }
+        .next-btn:active { transform: scale(0.97); }
+
+        .watermark {
+            position: fixed; bottom:1rem; left:50%; transform:translateX(-50%);
+            color: rgba(255,255,255,0.2); font-size: 0.75rem; z-index:5; white-space:nowrap;
+        }
+        .watermark a { color:rgba(255,107,157,0.5); text-decoration:none; }
+
+        @media (max-width: 480px) {
+            .card { padding: 2rem 1.5rem; border-radius: 24px; }
+            .comp-word { font-size: 1.8rem; }
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h2>Omigod! Omigod! You are... <br><h3>(Do not click on the button!!!)</h3></h2>
-        <button type="button" class="btn btn-outline-danger btn-lg" onClick="scrollToBottom()">DO NOT PRESS</button>
-    </div>
-    
-    <div class="chori-chori">
-        <div id="beauti">
-            <h1>You're so <span class="beauti">BEAUTIFUL!!!!!!</span></h1>       
+
+    <div class="heart-rain" id="rain"></div>
+
+    <div class="card">
+        <p class="warn-text">⚠️ Do NOT click the button below ⚠️</p>
+        <h2 class="headline">Omigod! Omigod!<br>You are…</h2>
+        <button class="dont-press" onclick="scrollToCompliments()">DO NOT PRESS 🙈</button>
+
+        <div class="compliments" id="compliments">
+            <div class="comp-row">
+                <span class="comp-label">You're so</span>
+                <span class="comp-word">BEAUTIFUL! 🌸</span>
+            </div>
+            <div class="comp-row">
+                <span class="comp-label">You're so</span>
+                <span class="comp-word">GORGEOUS! ✨</span>
+            </div>
+            <div class="comp-row">
+                <span class="comp-label">Just looking like a</span>
+                <span class="comp-word">WOW! 💫</span>
+            </div>
         </div>
-        <div id="gorg">
-                <h1>You're so <span class="gorg">GORGEOUS!!!!!!</span></h1>
-       </div>
-       <div id="wow">
-           <h1>Just looking like a <span class="wow">WOWWWW!!!!!!</span></h1>
-       </div>
-   </div>
 
-    <div id="center">
-        <button type="button" class="btn btn-warning btn-lg" id="btn" onclick="myFunction()" autoplay>Click at Your Own Risk</button>
+        <button class="next-btn" onclick="goNext()">Click at Your Own Risk 😏</button>
     </div>
 
-    <div class="watermark">
-        Made by <a href="https://github.com/RS-labhub">RS </a>❣️
-    </div>
+    <div class="watermark">written by someone who thinks about you 24/7 🙈</div>
 
-    <script src="secondPage.js"></script>
+    <script>
+        // Heart rain
+        const rain = document.getElementById('rain');
+        const emojis = ['💓','💖','💕','💗','💝','💞','🌸','✨'];
+
+        function spawnHeart() {
+            const el = document.createElement('span');
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left   = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            el.style.animationDelay    = (Math.random() * 2) + 's';
+            el.style.fontSize           = (Math.random() * 20 + 14) + 'px';
+            el.style.opacity            = (Math.random() * 0.5 + 0.3).toFixed(2);
+            rain.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+
+        setInterval(spawnHeart, 350);
+
+        function scrollToCompliments() {
+            document.getElementById('compliments').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goNext() {
+            window.location.href = '../Page 2/thirdPage.html';
+        }
+    </script>
 </body>
 </html>
